@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  /* Everything is sized in rem, so big monitors and TVs scale up as one piece. */
+  @media (min-width: 1920px) { html { font-size: 125%; } }
+  @media (min-width: 2400px) { html { font-size: 156%; } }
+  body { @apply bg-plum-wash font-sans text-[1.0625rem] leading-normal text-ink antialiased; }
+  :focus-visible { outline: 3px solid #5B2BBF; outline-offset: 3px; }
+  header :focus-visible { outline-color: #FFC52E; }
+}
+
+@layer components {
+  .sheet { @apply border-2 border-ink bg-white shadow-ink; }
+
+  .press {
+    @apply inline-flex min-h-[3rem] cursor-pointer items-center justify-center border-2 border-ink px-5 text-center font-bold shadow-ink-sm;
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+  .press:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 #17102B; }
+  .press:disabled { @apply cursor-not-allowed border-[#6B6380] bg-[#E4E0EC] text-[#5A526E] shadow-none; }
+
+  .field { @apply w-full border-2 border-ink bg-white px-3 py-2.5 text-[1.0625rem]; }
+  .field[aria-invalid='true'] { @apply border-alarm; }
+
+  .halftone {
+    background-image: radial-gradient(#6A3BD0 28%, transparent 30%);
+    background-size: 11px 11px;
+    -webkit-mask-image: linear-gradient(250deg, #000, transparent 75%);
+    mask-image: linear-gradient(250deg, #000, transparent 75%);
+  }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
