@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { formatMb, type LoadedFile } from '../hooks/useDocSlice';
+import { formatMb, type LoadedFile } from '../hooks/useAbala';
 
 interface Props { file: LoadedFile | null; busy: boolean; onFile: (file: File) => void }
 

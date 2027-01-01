@@ -1,6 +1,7 @@
 {
-  "name": "docslice",
+  "name": "abala",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "type": "module",
   "description": "Split large PDFs into clean, renamed parts or JSON text chunks, entirely in the browser.",

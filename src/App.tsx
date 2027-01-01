@@ -4,14 +4,14 @@ import { CutPreview } from './components/CutPreview';
 import { Disclosure } from './components/Disclosure';
 import { FilePicker } from './components/FilePicker';
 import { ModePicker } from './components/ModePicker';
-import { useDocSlice } from './hooks/useDocSlice';
+import { useAbala } from './hooks/useAbala';
 import { autoRanges, parseRanges, slug } from './lib/ranges';
 import type { Mode } from './lib/types';
 
 const MAX_WORDS = 290;
 
 export default function App() {
-  const doc = useDocSlice();
+  const doc = useAbala();
   const [mode, setMode] = useState<Mode>('split');
   const [prefixText, setPrefixText] = useState('unit');
   const [everyText, setEveryText] = useState('25');
@@ -68,7 +68,7 @@ export default function App() {
         <div className="halftone absolute inset-y-0 right-0 w-3/5" aria-hidden="true" />
         <div className={`relative mx-auto max-w-6xl px-4 pt-5 sm:px-8 ${doc.file ? 'pb-5' : 'pb-28 sm:pb-32'}`}>
           <p className="flex items-center gap-2.5 font-display text-xl">
-            <img src="/favicon.svg" alt="" className="h-8 w-8" />DocSlice
+            <img src="/favicon.svg" alt="" className="h-8 w-8" />Abala
           </p>
           <h1 className={doc.file ? 'sr-only' : 'mt-7 max-w-[15ch] font-display text-[2.1rem] leading-[1.1] sm:mt-10 sm:text-6xl'}>
             Cut a big PDF down to size
@@ -153,6 +153,7 @@ export default function App() {
 
       <footer className="px-4 pb-6 text-center text-[0.9375rem]">
         <a href="https://madebyjoseph.com" target="_blank" rel="noopener" className="inline-flex min-h-[2.75rem] items-center px-3 hover:underline">Made by Joseph</a>
+        <a href="https://github.com/bossgbemi-ship-it/abala" target="_blank" rel="noopener" className="inline-flex min-h-[2.75rem] items-center px-3 hover:underline">Source code</a>
       </footer>
     </div>
   );

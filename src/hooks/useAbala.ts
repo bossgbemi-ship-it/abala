@@ -18,7 +18,7 @@ interface State {
 const START: State = { status: 'idle', file: null, stageTimes: {}, failedStage: null, log: [], result: null };
 export const formatMb = (bytes: number) => `${Math.max(0.01, bytes / 1024 / 1024).toFixed(bytes < 10485760 ? 2 : 1)} MB`;
 
-export function useDocSlice() {
+export function useAbala() {
   const [state, setState] = useState<State>(START);
   const worker = useRef<Worker | null>(null);
   const source = useRef<File | null>(null); // a handle to the file on disk, not its bytes

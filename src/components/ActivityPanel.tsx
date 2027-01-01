@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { formatMb, type LogEntry, type Result, type Status } from '../hooks/useDocSlice';
+import { formatMb, type LogEntry, type Result, type Status } from '../hooks/useAbala';
 import { STAGES, type Stage } from '../lib/types';
 
 interface Props {
